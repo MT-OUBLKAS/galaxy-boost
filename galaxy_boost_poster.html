@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Boost - خدمات السوشيال ميديا</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --electric: #00F5FF;
+    --purple: #9B30FF;
+    --pink: #FF006E;
+    --dark: #050510;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(0,245,255,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED STARFIELD BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(155,48,255,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,245,255,0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(255,0,110,0.05) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* ===== HERO BANNER ===== */
+  .hero {
+    background: linear-gradient(135deg, #050510 0%, #0a0a2e 40%, #150030 70%, #050510 100%);
+    padding: 30px 20px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--electric);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,245,255,0.03) 40px, rgba(0,245,255,0.03) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,245,255,0.03) 40px, rgba(0,245,255,0.03) 41px);
+  }
+
+  .hero-logo {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 12px;
+    animation: floatLogo 3s ease-in-out infinite;
+  }
+
+  @keyframes floatLogo {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .logo-ring {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--electric);
+    box-shadow: 0 0 25px var(--electric), 0 0 50px rgba(0,245,255,0.3), inset 0 0 25px rgba(0,245,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #0a0a3e, #050510);
+    animation: rotateBorder 4s linear infinite;
+    position: relative;
+  }
+
+  .logo-ring::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px dashed rgba(0,245,255,0.3);
+    animation: rotateBorder 8s linear infinite reverse;
+  }
+
+  @keyframes rotateBorder {
+    from { box-shadow: 0 0 25px var(--electric), 0 0 50px rgba(0,245,255,0.3); }
+    50% { box-shadow: 0 0 40px var(--purple), 0 0 70px rgba(155,48,255,0.4); }
+    to { box-shadow: 0 0 25px var(--electric), 0 0 50px rgba(0,245,255,0.3); }
+  }
+
+  .logo-emoji {
+    font-size: 50px;
+    filter: drop-shadow(0 0 15px rgba(0,245,255,0.8));
+  }
+
+  .brand-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--electric), var(--purple), var(--gold), var(--electric));
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+    text-shadow: none;
+    line-height: 1.1;
+  }
+
+  @keyframes shine {
+    to { background-position: 300% center; }
+  }
+
+  .brand-sub {
+    font-size: 13px;
+    color: var(--electric);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 4px;
+    opacity: 0.85;
+  }
+
+  .hero-tagline {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(90deg, rgba(255,0,110,0.2), rgba(155,48,255,0.2));
+    border: 1px solid rgba(255,0,110,0.4);
+    border-radius: 25px;
+    padding: 8px 20px;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255,0,110,0.3); }
+    50% { box-shadow: 0 0 25px rgba(255,0,110,0.6); }
+  }
+
+  /* ===== FEATURES BAR ===== */
+  .features-bar {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 15px;
+    background: rgba(0,0,0,0.5);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .feat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 5px 12px;
+  }
+
+  .feat span:first-child { font-size: 14px; }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    text-align: center;
+    padding: 18px 15px 10px;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--electric), var(--purple));
+    margin: 6px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ===== PLATFORMS GRID ===== */
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    padding: 0 10px 15px;
+  }
+
+  .platform-card {
+    border-radius: 12px;
+    padding: 10px 6px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .platform-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,245,255,0.15);
+  }
+
+  /* Platform specific accent colors */
+  .platform-card.fb { border-color: rgba(24,119,242,0.5); }
+  .platform-card.ig { border-color: rgba(225,48,108,0.5); }
+  .platform-card.tt { border-color: rgba(255,255,255,0.3); }
+  .platform-card.yt { border-color: rgba(255,0,0,0.5); }
+  .platform-card.tg { border-color: rgba(0,136,204,0.5); }
+
+  .platform-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .platform-icon { font-size: 18px; }
+
+  .platform-name {
+    font-size: 8px;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Metric sections */
+  .metric-section {
+    margin-bottom: 8px;
+  }
+
+  .metric-label {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 8px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .metric-label.followers { background: rgba(0,245,255,0.15); color: var(--electric); }
+  .metric-label.likes { background: rgba(255,0,110,0.15); color: var(--pink); }
+  .metric-label.views { background: rgba(155,48,255,0.15); color: var(--purple); }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8px;
+    color: rgba(255,255,255,0.75);
+    padding: 1.5px 2px;
+    border-radius: 3px;
+    transition: background 0.2s;
+  }
+
+  .price-row:hover { background: rgba(255,255,255,0.05); }
+
+  .price-row .qty { font-weight: 700; color: rgba(255,255,255,0.9); }
+  .price-row .price { 
+    font-weight: 900; 
+    color: var(--gold);
+    font-size: 8px;
+  }
+
+  .price-row.highlight {
+    background: rgba(255,215,0,0.12);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 4px;
+    padding: 2px 4px;
+  }
+
+  .price-row.highlight .price { color: var(--pink); }
+
+  /* ===== PAYMENT SECTION ===== */
+  .payment-section {
+    padding: 15px;
+    margin: 0 10px 15px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .payment-title {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .payment-methods {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .payment-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    transition: all 0.3s;
+    min-width: 90px;
+  }
+
+  .payment-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--electric);
+    box-shadow: 0 8px 20px rgba(0,245,255,0.2);
+  }
+
+  .payment-card.cih { border-color: rgba(0,100,200,0.4); }
+  .payment-card.skrill { border-color: rgba(130,0,255,0.4); }
+  .payment-card.binance { border-color: rgba(240,185,11,0.4); }
+
+  .payment-icon { font-size: 28px; }
+
+  .payment-name {
+    font-size: 10px;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .payment-card.cih .payment-name { color: #4da6ff; }
+  .payment-card.skrill .payment-name { color: #a64dff; }
+  .payment-card.binance .payment-name { color: #F0B90B; }
+
+  /* ===== CONTACT / CTA ===== */
+  .cta-section {
+    margin: 0 10px 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, rgba(155,48,255,0.15), rgba(0,245,255,0.1));
+    border: 1px solid rgba(155,48,255,0.4);
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #00C300, #00a000);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 0 20px rgba(0,195,0,0.4);
+    animation: ctaPulse 2s ease-in-out infinite;
+    border: none;
+    cursor: pointer;
+  }
+
+  @keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 0 15px rgba(0,195,0,0.4); }
+    50% { box-shadow: 0 0 35px rgba(0,195,0,0.7); }
+  }
+
+  .cta-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 10px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* Stars animation */
+  .star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) infinite;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: var(--op); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<script>
+  for(let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${2+Math.random()*4}s;--op:${0.3+Math.random()*0.7};animation-delay:${Math.random()*5}s`;
+    document.body.appendChild(s);
+  }
+</script>
+
+<div class="wrapper">
+
+  <!-- HERO BANNER -->
+  <div class="hero">
+    <div class="hero-logo">
+      <div class="logo-ring">
+        <span class="logo-emoji">🚀</span>
+      </div>
+    </div>
+    <div class="brand-name">GALAXY<br>BOOST</div>
+    <div class="brand-sub">⚡ Power Your Presence ⚡</div>
+    <div class="hero-tagline">🔥 أسرع خدمة نمو في المغرب – اطلب الآن!</div>
+  </div>
+
+  <!-- FEATURES BAR -->
+  <div class="features-bar">
+    <div class="feat"><span>🚀</span><span>سرعة فائقة</span></div>
+    <div class="feat"><span>🛡️</span><span>أمان تام</span></div>
+    <div class="feat"><span>💎</span><span>جودة عالية</span></div>
+    <div class="feat"><span>👑</span><span>أفضل الأسعار</span></div>
+    <div class="feat"><span>🎧</span><span>دعم 24/7</span></div>
+  </div>
+
+  <!-- PLATFORMS SECTION -->
+  <div class="section-title">🌐 المنصات المتاحة</div>
+
+  <div class="platforms">
+
+    <!-- FACEBOOK -->
+    <div class="platform-card fb">
+      <div class="platform-header">
+        <span class="platform-icon">📘</span>
+        <span class="platform-name">Facebook</span>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label followers">👤 متابعين</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">2K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">120DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">200DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">400DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label likes">❤️ إعجابات</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">10DH</span></div>
+        <div class="price-row"><span class="qty">2K</span><span class="price">20DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">90DH</span></div>
+        <div class="price-row"><span class="qty">50K</span><span class="price">180DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label views">👁️ مشاهدات</div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">30K</span><span class="price">70DH</span></div>
+        <div class="price-row"><span class="qty">50K</span><span class="price">100DH</span></div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM -->
+    <div class="platform-card ig">
+      <div class="platform-header">
+        <span class="platform-icon">📸</span>
+        <span class="platform-name">Instagram</span>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label followers">👤 متابعين</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">3K</span><span class="price">75DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">120DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">200DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">400DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label likes">❤️ إعجابات</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">10DH</span></div>
+        <div class="price-row"><span class="qty">3K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">80DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">150DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label views">👁️ مشاهدات</div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">15DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">50K</span><span class="price">90DH</span></div>
+      </div>
+    </div>
+
+    <!-- TIKTOK -->
+    <div class="platform-card tt">
+      <div class="platform-header">
+        <span class="platform-icon">🎵</span>
+        <span class="platform-name">TikTok</span>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label followers">👤 متابعين</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">3K</span><span class="price">80DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">120DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">200DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">400DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label likes">❤️ إعجابات</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">10DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">60DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">150DH</span></div>
+        <div class="price-row"><span class="qty">50K</span><span class="price">230DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label views">👁️ مشاهدات</div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">20DH</span></div>
+        <div class="price-row"><span class="qty">50K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">100K</span><span class="price">80DH</span></div>
+        <div class="price-row"><span class="qty">500K</span><span class="price">170DH</span></div>
+      </div>
+    </div>
+
+    <!-- YOUTUBE -->
+    <div class="platform-card yt">
+      <div class="platform-header">
+        <span class="platform-icon">▶️</span>
+        <span class="platform-name">YouTube</span>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label followers">👤 مشتركين</div>
+        <div class="price-row"><span class="qty">100</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">200</span><span class="price">60DH</span></div>
+        <div class="price-row highlight"><span class="qty">300</span><span class="price">90DH</span></div>
+        <div class="price-row"><span class="qty">500</span><span class="price">150DH</span></div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">300DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label likes">❤️ إعجابات</div>
+        <div class="price-row"><span class="qty">3K</span><span class="price">20DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">80DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">130DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">220DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label views">👁️ مشاهدات</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">20DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">100DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">180DH</span></div>
+      </div>
+    </div>
+
+    <!-- TELEGRAM -->
+    <div class="platform-card tg">
+      <div class="platform-header">
+        <span class="platform-icon">✈️</span>
+        <span class="platform-name">Telegram</span>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label followers">👤 أعضاء</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">3K</span><span class="price">70DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">120DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">200DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">400DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label likes">❤️ تفاعل</div>
+        <div class="price-row"><span class="qty">1K</span><span class="price">10DH</span></div>
+        <div class="price-row"><span class="qty">5K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">90DH</span></div>
+        <div class="price-row"><span class="qty">50K</span><span class="price">180DH</span></div>
+      </div>
+
+      <div class="metric-section">
+        <div class="metric-label views">👁️ مشاهدات</div>
+        <div class="price-row"><span class="qty">10K</span><span class="price">30DH</span></div>
+        <div class="price-row"><span class="qty">20K</span><span class="price">50DH</span></div>
+        <div class="price-row"><span class="qty">30K</span><span class="price">70DH</span></div>
+        <div class="price-row"><span class="qty">50K</span><span class="price">100DH</span></div>
+      </div>
+    </div>
+
+  </div><!-- /platforms -->
+
+  <!-- PAYMENT SECTION -->
+  <div class="payment-section">
+    <div class="payment-title">💳 طرق الدفع المتاحة</div>
+    <div class="payment-methods">
+      <div class="payment-card cih">
+        <span class="payment-icon">🏦</span>
+        <span class="payment-name">CIH BANK</span>
+      </div>
+      <div class="payment-card skrill">
+        <span class="payment-icon">💜</span>
+        <span class="payment-name">SKRILL</span>
+      </div>
+      <div class="payment-card binance">
+        <span class="payment-icon">₿</span>
+        <span class="payment-name">BINANCE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA SECTION -->
+  <div class="cta-section">
+    <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-bottom:12px;font-weight:700;">
+      ⚡ هل أنت مستعد لتعزيز حضورك الرقمي؟
+    </div>
+    <a class="cta-btn" href="https://wa.me/212646032404" target="_blank">
+      <span>📲</span> تواصل معنا عبر واتساب
+    </a>
+    <div style="margin-top:14px;font-size:26px;font-weight:900;color:#25D366;letter-spacing:3px;font-family:'Orbitron',sans-serif;text-shadow:0 0 20px rgba(37,211,102,0.7);">
+      +212 6 46 03 24 04
+    </div>
+    <div class="cta-text">متوفرون 24/7 لخدمتك 🌟</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">GALAXY BOOST © 2026 · POWER YOUR PRESENCE</div>
+
+</div>
+</body>
+</html>
